@@ -9,6 +9,7 @@
   --font-mono: 'VT323', monospace;
   --paper: #f4f1e6;
   --ink: #0f0f0f;
+  --body: #444;
   color: var(--ink);
   background: var(--paper);
   font-family: 'Apple Garamond', Garamond, 'Times New Roman', serif;
@@ -54,7 +55,7 @@ h1 em {
   margin-bottom: 2rem;
   max-width: 480px;
   letter-spacing: -0.5px;
-  color: #444;
+  color: var(--body);
 }
 
 .actions {
@@ -68,9 +69,15 @@ a {
   text-decoration: none;
 }
 
-a:hover {
+a:hover,
+dialog a {
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 4px;
 }
 
 .button {
@@ -85,10 +92,10 @@ a:hover {
   transition: background-color 0.2s, color 0.2s;
 }
 
-.button:hover {
+.button:hover,
+.button:focus-visible {
   background: transparent;
   color: var(--ink);
-  text-decoration: none;
 }
 
 .contact {
@@ -113,6 +120,101 @@ dt {
 dd {
   margin-top: 0.5rem;
   font: 1rem monospace;
+}
+
+dialog {
+  width: min(34rem, 92vw);
+  margin: auto;
+  padding: clamp(1rem, 5vw, 2rem);
+  color: inherit;
+  background: var(--paper);
+  border: 2px solid;
+  border-radius: 2px;
+  box-shadow: 6px 6px var(--ink);
+  text-align: left;
+}
+
+dialog::backdrop {
+  background: rgb(15 15 15 / 40%);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px dotted;
+}
+
+header button {
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: bold 1rem monospace;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+header button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+h2 {
+  font-size: clamp(1.75rem, 6vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+
+article {
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--beige-dark);
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+article p {
+  color: var(--body);
+  font-size: 1.125rem;
+  line-height: 1.35;
+  margin: 0.5rem 0 0.75rem;
+}
+
+dialog a {
+  display: inline-block;
+  font: bold 0.875rem monospace;
+  line-height: 1.75;
+}
+
+dialog a:hover {
+  color: var(--accent-blue);
+}
+
+dialog a + a {
+  margin-left: 1rem;
+}
+
+footer {
+  margin-top: 1.25rem;
+}
+
+@media (max-height: 620px) {
+  article {
+    padding-block: 0.75rem;
+  }
+
+  article p {
+    font-size: 1rem;
+  }
+
+  footer {
+    margin-top: 0.75rem;
+  }
 }
 
 @media (max-width: 1150px) {
@@ -155,6 +257,7 @@ dd {
 
   .scene {
     scale: 0.8;
+    left: 38px;
   }
 }
 
@@ -182,15 +285,35 @@ dd {
   }
 
   dd {
-    font-size: 0.875rem;
+    font-size: min(0.875rem, 4.2vw);
   }
 
   .product-col {
-    height: 100vw;
+    height: min(95vw, 440px);
   }
 
   .scene {
-    scale: min(0.8, calc(100vw / 530px));
-    left: 5vw;
+    left: 8vw;
+    scale: 0.7;
+  }
+}
+
+@media (max-width: 390px) {
+  .scene {
+    scale: 0.61;
+  }
+}
+
+@media (max-width: 350px) {
+  .scene {
+    scale: 0.55;
+  }
+}
+
+@supports (scale: calc(1px / 1px)) {
+  @media (max-width: 480px) {
+    .scene {
+      scale: min(0.8, calc(100vw / 560px));
+    }
   }
 }

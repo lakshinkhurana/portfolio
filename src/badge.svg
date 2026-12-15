@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <clipPath id="fig">
+      <path d="M16 6C22 6 26 14 26 22Q26 32 16 32T6 22C6 14 10 6 16 6Z"/>
+    </clipPath>
+  </defs>
+  <rect x="14.5" width="3" height="7" rx="1" fill="#5a3e28"/>
+  <g clip-path="url(#fig)">
+    <path fill="#63b548" d="M6 6h20v26H6z"/>
+    <path fill="#f6c829" d="M6 10.33h20V32H6z"/>
+    <path fill="#e57d25" d="M6 14.67h20V32H6z"/>
+    <path fill="#d83335" d="M6 19h20V32H6z"/>
+    <path fill="#9c4595" d="M6 23.33h20V32H6z"/>
+    <path fill="#468ccf" d="M6 27.67h20V32H6z"/>
+  </g>
+</svg>
