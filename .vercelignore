@@ -1,0 +1,9 @@
+*.pdf
+exports/
+scripts/
+dist/
+DESIGN.md
+.env*
+.agents/
+.codex/
+.aws/

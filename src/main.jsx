@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { Analytics } from '@vercel/analytics/react'
 import '@fontsource/vt323/latin-400.css'
 import '@fontsource/caveat/latin-500.css'
 import Desktop from './Desktop'
@@ -43,6 +44,9 @@ function Portfolio() {
         <span>© {new Date().getFullYear()} Lakshin Khurana</span>
         <a href="#top">Back to top ↑</a>
       </footer>
+      {import.meta.env.MODE === 'vercel' && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1' && (
+        <Analytics beforeSend={event => ({ ...event, url: event.url.split(/[?#]/)[0] })} />
+      )}
     </>
   )
 }
