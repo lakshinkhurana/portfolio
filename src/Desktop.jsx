@@ -4,6 +4,16 @@ import Icon from './Icon'
 import { sections } from './Sections'
 import './desktop.css'
 
+function Clock() {
+  const [now, setNow] = useState(() => new Date())
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 1000)
+    return () => clearInterval(timer)
+  }, [])
+  const time = now.toTimeString().slice(0, 5)
+  return <time dateTime={time} title="Your local time">{time}</time>
+}
+
 function Reader({ close }) {
   const [index, setIndex] = useState(0)
   const pane = useRef(null)
@@ -19,6 +29,7 @@ function Reader({ close }) {
       <div className="menu-bar">
         <Icon name="mac" size={24} />
         <strong>Lakshin OS</strong>
+        <Clock />
         <button onClick={close}>Exit desktop ↙</button>
       </div>
       <div className="workspace">

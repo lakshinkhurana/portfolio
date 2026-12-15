@@ -190,6 +190,7 @@ h3 { font-size: clamp(32px, 3.5cqw, 54px); line-height: 1.05; letter-spacing: -.
 .job .caption { margin-top: .45rem; }
 .job h3 { font-size: clamp(30px, 2.8cqw, 42px); margin-bottom: .4rem; }
 .job i { font-size: 19px; }
+.disks { position: relative; }
 .disk-stack {
   width: min(70%, 315px);
   aspect-ratio: 1;
@@ -205,8 +206,24 @@ h3 { font-size: clamp(32px, 3.5cqw, 54px); line-height: 1.05; letter-spacing: -.
   border-radius: 3%;
   box-shadow: 4px 5px;
 }
-.disk-stack::before { content: ''; background: #d87845; transform: rotate(-19deg) translate(-5%, -2%); }
-.disk { background: #465f94; }
+.disk-stack::before { content: ''; background: var(--next-disk); transform: rotate(-19deg) translate(-5%, -2%); }
+.swap {
+  display: block;
+  margin-inline: auto;
+  padding: 12px;
+  font: bold 15px var(--mono);
+}
+.swap span { margin-right: .65rem; font-weight: 400; }
+.swap::before { content: ''; position: absolute; inset: 0; }
+.swap:hover { color: var(--accent-blue); }
+@media (prefers-reduced-motion: no-preference) {
+  .disks:has(.swap:is(:hover, :focus-visible)) .disk { transform: translate(2%, -2%) rotate(2deg); }
+  .disk { transition: transform .2s; animation: swap-in .35s ease-out; }
+  @keyframes swap-in {
+    from { transform: rotate(-19deg) translate(-5%, -2%); }
+    55% { transform: rotate(-7deg) translate(8%, -6%); }
+  }
+}
 .disk::before, .disk::after { content: ''; position: absolute; bottom: 5%; background: var(--ink); width: 5%; height: 5%; }
 .disk::before { left: 1.5%; }
 .disk::after { right: 1.5%; }
@@ -229,7 +246,7 @@ h3 { font-size: clamp(32px, 3.5cqw, 54px); line-height: 1.05; letter-spacing: -.
   padding: 4%;
   border-bottom: 5cqw solid #e5a533;
 }
-.label h3 { font: 500 9.5cqw/1 'Caveat', cursive; color: #224780; margin-bottom: 2cqw; }
+.label h3 { font: 500 9.5cqw/1 'Caveat', cursive; color: #224780; margin-bottom: 2cqw; white-space: nowrap; }
 .label p { margin: 0; border-top: 1px solid #bbb8ae; font: bold 5.3cqw/1.9 var(--mono); }
 .contact h2 { margin-bottom: .5em; }
 .address { font-size: clamp(18px, 4.5cqw, 66px); letter-spacing: -.04em; }

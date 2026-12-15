@@ -59,7 +59,8 @@ body:has(.desktop[open]) .hint { visibility: hidden; }
   border-bottom: 2px solid;
   font: 16px var(--mono);
 }
-.menu-bar button { margin-left: auto; padding: 12px; }
+.menu-bar time { margin-left: auto; padding-right: 1.2rem; border-right: 1px solid; }
+.menu-bar button { padding: 12px; }
 .workspace {
   flex: 1;
   min-height: 0;
@@ -139,6 +140,9 @@ body:has(.desktop[open]) .hint { visibility: hidden; }
   .menu-bar { padding-inline: 12px; font-size: 14px; }
 }
 @media (max-width: 480px) {
+  .menu-bar { gap: 6px; padding-inline: 8px; font-size: 13px; }
+  .menu-bar time { padding-right: 10px; }
+  .menu-bar button { padding-inline: 4px; }
   .machine { height: 116vw; grid-template-columns: minmax(0, 1fr); }
   .machine .scene { scale: .56; top: 2vw; }
   .hint { top: 1%; font-size: 6vw; }

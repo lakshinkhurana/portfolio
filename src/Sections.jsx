@@ -91,6 +91,34 @@ function Experience() {
   )
 }
 
+const disks = [
+  { title: 'My toolkit', color: '#465f94', lines: ['Python, C++, SQL', 'PyTorch, Scikit-learn', 'FastAPI, Git, Docker'] },
+  { title: 'Kodeks', color: '#d87845', lines: ['GitHub webhooks', 'Python + FastAPI', 'Call graph + Gemini'] },
+  { title: 'Music Transformer', color: '#589080', lines: ['8 layers, 8 heads', 'Trained on TPU v2-8', 'Perplexity 6.26'] },
+]
+
+function DiskStack() {
+  const [index, setIndex] = useState(0)
+  const disk = disks[index]
+  const next = (index + 1) % disks.length
+  return (
+    <div className="disks">
+      <div className="disk-stack" style={{ '--next-disk': disks[next].color }} aria-live="polite" aria-atomic="true">
+        <div className="disk" key={disk.title} style={{ background: disk.color }}>
+          <div className="shutter" aria-hidden="true" />
+          <div className="label">
+            <h3>{disk.title}</h3>
+            {disk.lines.map(line => <p key={line}>{line}</p>)}
+          </div>
+        </div>
+      </div>
+      <button className="swap" onClick={() => setIndex(next)}>
+        <span>{index + 1} / {disks.length}</span> Swap disk ↻
+      </button>
+    </div>
+  )
+}
+
 function About() {
   return (
     <div className="about-layout">
@@ -103,17 +131,7 @@ function About() {
           <a href="https://codeforces.com/profile/lakshinkhurana">Codeforces ↗</a>
         </div>
       </div>
-      <div className="disk-stack">
-        <div className="disk">
-          <div className="shutter" aria-hidden="true" />
-          <div className="label">
-            <h3>My toolkit</h3>
-            <p>Python, C++, SQL</p>
-            <p>PyTorch, Scikit-learn</p>
-            <p>FastAPI, Git, Docker</p>
-          </div>
-        </div>
-      </div>
+      <DiskStack />
     </div>
   )
 }
