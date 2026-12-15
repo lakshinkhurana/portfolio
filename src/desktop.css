@@ -1,0 +1,160 @@
+.machine {
+  position: relative;
+  z-index: 1;
+  height: 570px;
+  display: grid;
+  place-items: center;
+}
+.machine .product-col { width: 100%; min-width: 0; min-height: 0; }
+.machine .scene { left: 4%; }
+.launch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hint {
+  position: absolute;
+  top: -2%;
+  right: -2%;
+  transform: rotate(8deg);
+  font: 500 28px/1 'Caveat', cursive;
+  color: #245a9d;
+  white-space: nowrap;
+}
+.hint svg {
+  display: block;
+  position: absolute;
+  top: 85%;
+  right: 94%;
+  transform: rotate(-16deg);
+}
+.machine:hover .hint { color: #16365c; }
+body:has(.desktop[open]) { overflow: hidden; }
+body:has(.desktop[open]) .hint { visibility: hidden; }
+
+.desktop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  background-color: #7198a7;
+  background-image: radial-gradient(#203e5066 .8px, transparent .9px);
+  background-size: 4px 4px;
+  color: var(--ink);
+  text-align: left;
+  overflow: hidden;
+}
+.desktop[open] { display: flex; flex-direction: column; }
+.desktop::backdrop { background: transparent; }
+.menu-bar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding-inline: 20px;
+  background: var(--paper);
+  border-bottom: 2px solid;
+  font: 16px var(--mono);
+}
+.menu-bar button { margin-left: auto; padding: 12px; }
+.workspace {
+  flex: 1;
+  min-height: 0;
+  width: min(100%, 1300px);
+  margin-inline: auto;
+  padding: clamp(24px, 5vh, 72px) 5%;
+  display: flex;
+  gap: 4%;
+}
+.workspace nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+.workspace nav button {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  font: bold 15px var(--mono);
+}
+.workspace nav span { padding: 2px 5px; background: var(--paper); }
+.workspace nav button:is([aria-pressed="true"], :hover) span,
+.menu-bar button:hover, .reader .title-bar button:hover { color: white; background: var(--ink); }
+.desktop :focus-visible { outline-offset: 1px; }
+.workspace nav :focus-visible { outline-color: white; }
+.reader {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  background: var(--paper);
+  border: 2px solid;
+  box-shadow: 6px 6px;
+}
+@media (min-width: 861px) {
+  .reader { align-self: flex-start; max-height: 100%; }
+}
+.reader .title-bar button {
+  order: -1;
+  width: 26px;
+  height: 26px;
+  border: 2px solid;
+  font: 23px/20px var(--mono);
+}
+.reader-page {
+  flex: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(22px, 4vw, 60px);
+  scrollbar-color: var(--ink) var(--beige-main);
+}
+.reader-page:focus { outline: none; }
+.reader-page .next-file {
+  display: block;
+  margin: 3rem 0 0 auto;
+  padding-block: 1rem;
+  font: bold 16px var(--mono);
+}
+.reader-page .project { gap: 2rem; }
+@media (max-width: 1150px) {
+  .machine .scene { scale: .85; }
+  .hint { top: 3%; }
+}
+@media (max-width: 1000px) {
+  .machine .scene { scale: .75; }
+  .hint { top: 7%; }
+}
+@media (max-width: 860px) {
+  .machine { width: min(100%, 520px); height: 510px; margin-inline: auto; }
+  .machine .scene { left: 9%; }
+  .hint { top: 2%; right: 4%; font-size: 25px; }
+  .workspace { padding: 1rem; gap: 1rem; flex-direction: column; }
+  .workspace nav { flex-direction: row; justify-content: space-evenly; gap: .25rem; }
+  .workspace nav button { font-size: 13px; }
+  .workspace nav svg { width: 36px; height: 36px; }
+  .reader { min-height: 0; }
+  .menu-bar { padding-inline: 12px; font-size: 14px; }
+}
+@media (max-width: 480px) {
+  .machine { height: 116vw; grid-template-columns: minmax(0, 1fr); }
+  .machine .scene { scale: .56; top: 2vw; }
+  .hint { top: 1%; font-size: 6vw; }
+  .hint svg { width: 16vw; height: 11vw; }
+  .workspace nav button { font-size: 3.2vw; }
+  .workspace nav span { padding-inline: 3px; }
+  .reader-page { padding: 18px 12px; }
+}
+@supports (scale: calc(1px / 1px)) {
+  @media (max-width: 480px) {
+    .machine .scene { scale: min(.75, calc(100vw / 570px)); }
+  }
+}
+@media (max-height: 520px) {
+  .workspace { padding: 10px; gap: 10px; }
+  .workspace nav { gap: 8px; }
+  .workspace nav svg { display: none; }
+  .workspace nav button { font-size: 12px; }
+}

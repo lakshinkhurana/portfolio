@@ -15,7 +15,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .product-col:hover .scene {
+  .machine:hover .scene {
     transform: rotateY(-5deg) rotateX(2deg);
   }
 }

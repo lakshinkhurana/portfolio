@@ -2,11 +2,10 @@ import { useEffect, useState } from 'react'
 import './computer.css'
 
 const icons = [
-  ['System', 'icon-circle blue'],
-  ['Disk A', 'icon-circle orange'],
-  ['Trash', 'icon-circle'],
-  ['Write', 'icon-circle'],
-  ['Think', 'icon-circle'],
+  ['Work', 'icon-circle blue'],
+  ['Experience', 'icon-circle orange'],
+  ['About', 'icon-circle'],
+  ['Contact', 'icon-circle'],
 ]
 
 function Typewriter({ message }) {
@@ -64,10 +63,10 @@ function Desktop({ message }) {
         </div>
       </div>
       <div className="main-area">
-        <div className="os-version">FigOS 1.0</div>
+        <div className="os-version">Lakshin OS</div>
         <div className="window">
           <div className="window-header">
-            <span>Untitled.txt</span>
+            <span>Welcome.txt</span>
             <span>[x]</span>
           </div>
           <Typewriter message={message} />

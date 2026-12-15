@@ -1,0 +1,90 @@
+.sequencer {
+  container-type: inline-size;
+  width: min(84%, 450px);
+  color: #141411;
+  background: #faf8ed;
+  border: 2px solid;
+  box-shadow: 5px 5px;
+  font: bold 14px/1 monospace;
+}
+
+.sequencer-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px;
+  font-size: clamp(13px, 4cqw, 16px);
+  border-bottom: 2px solid;
+}
+
+.sequencer-title::before,
+.sequencer-title::after {
+  content: '';
+  flex: 1;
+  height: 14px;
+  background: repeating-linear-gradient(currentColor 0 2px, transparent 2px 4px);
+}
+
+.sequencer-roll {
+  display: block;
+  width: 100%;
+}
+
+.sequencer-head {
+  color: #c53724;
+}
+
+.sequencer-controls {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  padding: 7px 3cqw;
+  border-top: 2px solid;
+  font-size: clamp(11px, 3.4cqw, 14px);
+  white-space: nowrap;
+}
+
+.sequencer-controls button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 32px;
+  padding: 0;
+  color: #faf8ed;
+  background: #141411;
+  border: 2px solid #141411;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.sequencer-controls button:is(:hover, :focus-visible) {
+  background: #faf8ed;
+  color: #141411;
+}
+
+.sequencer-label {
+  margin-left: auto;
+  font-weight: normal;
+}
+
+.sequencer-label span::before {
+  content: ' · ';
+}
+
+@container (width < 262px) {
+  .sequencer-label {
+    display: grid;
+    line-height: 1.2;
+    text-align: right;
+  }
+
+  .sequencer-label span::before {
+    content: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sequencer-head {
+    display: none;
+  }
+}
