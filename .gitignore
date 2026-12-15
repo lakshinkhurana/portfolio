@@ -4,3 +4,4 @@ dist/
 *.local
 exports/
 .vercel
+/SEO-PLAN.md

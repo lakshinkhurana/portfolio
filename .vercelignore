@@ -3,6 +3,7 @@ exports/
 scripts/
 dist/
 DESIGN.md
+SEO-PLAN.md
 .env*
 .agents/
 .codex/
