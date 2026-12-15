@@ -9,7 +9,7 @@ function Heading({ icon, children }) {
   return <h2><Icon name={icon} size={48} />{children}</h2>
 }
 
-function ReviewExample() {
+export function ReviewExample() {
   const [caller, setCaller] = useState(false)
   return (
     <div className="review">
@@ -51,6 +51,7 @@ function Work() {
           <p>A one-line change can break a file you never touched. I built a GitHub app that checks how other parts of the codebase use the function you just edited.</p>
           <p>Kodeks maps which functions call each other, sends the relevant code along with the diff to Gemini, and posts feedback on the changed lines.</p>
           <div className="links">
+            {import.meta.env.MODE !== 'demo' && <a href="/projects/kodeks/">Read the Kodeks case study →</a>}
             <a href="https://lakshinkhurana.github.io/kodeks/">Project site ↗</a>
             <a href={github + '/kodeks'}>Source code ↗</a>
           </div>
@@ -64,6 +65,7 @@ function Work() {
           <p>I trained a Transformer on Bach chorales to predict the next pitch. Give it three notes and it writes the rest of the melody, one note at a time.</p>
           <p>My first model looked remarkably accurate. It had learned to predict the padding at the end of each sequence. I excluded those positions from the loss so the score would reflect the music.</p>
           <div className="links">
+            {import.meta.env.MODE !== 'demo' && <a href="/projects/music-transformer/">Read the Music Transformer case study →</a>}
             <a href={github + '/music-transformer/blob/main/music_transformer.ipynb'}>Training notebook ↗</a>
             <a href={github + '/music-transformer'}>Source code ↗</a>
           </div>

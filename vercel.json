@@ -1,5 +1,6 @@
 {
   "framework": "vite",
+  "trailingSlash": true,
   "buildCommand": "npm run build -- --mode vercel",
   "outputDirectory": "dist"
 }

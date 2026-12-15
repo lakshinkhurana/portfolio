@@ -1,6 +1,6 @@
 *.pdf
 exports/
-scripts/
+scripts/demo.js
 dist/
 DESIGN.md
 SEO-PLAN.md
