@@ -107,11 +107,15 @@ export default function Desktop() {
     <>
       <div className="machine" ref={machine}>
         <Computer message="Hi, I’m Lakshin. I’ve put my projects and notes on this desktop. Come on in!" />
-        <button className="launch" aria-haspopup="dialog" aria-label="Explore portfolio in desktop mode" onClick={enter}>
+        <button className="launch" aria-haspopup="dialog" aria-description="Open the portfolio in desktop mode" onClick={enter}>
           <span className="hint">
-            Click to explore
-            <svg width="84" height="58" viewBox="0 0 84 58" fill="none" aria-hidden="true">
-              <path d="M80 4C78 35 39 55 5 39M20 35Q10 36 4 39L15 52" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+            <svg className="pointer" viewBox="0 0 16 18" aria-hidden="true">
+              <path fill="white" stroke="currentColor" strokeWidth="1.3" d="M2 1v13h1v-1h1v-1h1v-1h1v2h1v2h1v2h3v-2h-1v-2H9v-2H8v-1h5V9h-1V8h-1V7h-1V6H9V5H8V4H7V3H6V2H5V1Z"/>
+            </svg>
+            <span className="click-label">Click the PC</span>
+            <span className="tap-label">Tap the PC</span>
+            <svg className="hint-arrow" viewBox="0 0 100 72" fill="none" aria-hidden="true">
+              <path d="M94 4C92 34 62 68 6 56M24 43Q15 49 5 56L21 68" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           </span>
         </button>

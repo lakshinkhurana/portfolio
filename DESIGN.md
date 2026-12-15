@@ -5,13 +5,14 @@ The page and Lakshin OS share the four sections in `src/Sections.jsx`. The page 
 ## Layout and type
 
 - Center the navigation, hero, and chapters in a 1160px frame. Use a fine horizontal rule between chapters. Stack the introduction above the computer below 861px. The reading window uses container queries so its contents fit independently of the page.
-- Use Garamond or Times for the name and prose, monospace for file names and project links, VT323 for the CRT, and Caveat for the invitation and disk label.
+- Use Garamond or Times for the name and prose, monospace for file names, project links and the PC invitation, VT323 for the CRT, and Caveat for the disk label.
 - Set the surname in italic. Keep the main heading tightly set at 0.87 line height. Give chapter headings a small pixel icon that also identifies the corresponding desktop file.
 - Use warm paper `#f4f1e6` and near-black ink `#0f0f0f`. Keep saturated colors on small details. Use sage and periwinkle dot patterns behind the project examples. Window title bars have parallel rules and a hard shadow.
 
 ## Interaction
 
 - The page navigation and primary button are ordinary anchors. Every section remains accessible without desktop mode.
+- The yellow label and computer share one button. Show “Click the PC” with a mouse and “Tap the PC” with a coarse pointer. The invitation moves twice and stays still when reduced motion is enabled.
 - The camera zooms toward the CRT. The exit buttons reverse the zoom. Escape immediately returns focus to the computer. Reduced motion keeps the computer still and switches views instantly.
 - The menu clock uses the visitor’s local time. In About, click the disks or activate **Swap disk** to cycle through the toolkit, Kodeks, and Music Transformer. Keep each label to three lines.
 - The Kodeks review is a hand-written example. Its button toggles the calling code. The piano roll plays notes 9–56 of [bach_style.mid](https://github.com/lakshinkhurana/music-transformer/blob/main/bach_style.mid) at their original tempo, transposed down two octaves. Sound starts only on request and pauses when the player leaves view.

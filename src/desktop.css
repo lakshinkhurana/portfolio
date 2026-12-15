@@ -15,21 +15,44 @@
 }
 .hint {
   position: absolute;
-  top: -2%;
-  right: -2%;
-  transform: rotate(8deg);
-  font: 500 28px/1 'Caveat', cursive;
-  color: #245a9d;
+  top: -3.5%;
+  right: 1%;
+  display: flex;
+  align-items: center;
+  gap: .45em;
+  padding: .48em .85em .48em .62em;
+  background: #ffd665;
+  border: 2px solid;
+  border-radius: 5px;
+  box-shadow: 4px 4px var(--ink);
+  transform: rotate(5deg);
+  font: bold clamp(17px, 1.55vw, 22px)/1 var(--mono);
+  letter-spacing: -.04em;
   white-space: nowrap;
 }
-.hint svg {
-  display: block;
+.pointer { width: 1.1em; }
+.hint-arrow {
   position: absolute;
-  top: 85%;
-  right: 94%;
-  transform: rotate(-16deg);
+  width: 4.4em;
+  top: calc(100% + 7px);
+  right: 30%;
+  transform: rotate(-12deg);
+  filter: drop-shadow(1px 1px var(--paper));
 }
-.machine:hover .hint { color: #16365c; }
+.tap-label { display: none; }
+@media (pointer: coarse) {
+  .tap-label { display: inline; }
+  .click-label { display: none; }
+}
+.launch:is(:hover, :focus-visible) .hint { background: #ffe492; }
+.launch:active .hint { translate: 3px 3px; box-shadow: 1px 1px; }
+@media (prefers-reduced-motion: no-preference) {
+  .hint { animation: invite 1.6s ease-in-out .5s 2; }
+  .launch:hover .hint { animation: none; }
+  @keyframes invite {
+    50% { translate: 0 -7px; }
+  }
+}
 body:has(.desktop[open]) { overflow: hidden; }
 body:has(.desktop[open]) .hint { visibility: hidden; }
 
@@ -131,7 +154,7 @@ body:has(.desktop[open]) .hint { visibility: hidden; }
 @media (max-width: 860px) {
   .machine { width: min(100%, 520px); height: 510px; margin-inline: auto; }
   .machine .scene { left: 9%; }
-  .hint { top: 2%; right: 4%; font-size: 25px; }
+  .hint { top: 2%; right: 4%; font-size: 18px; }
   .workspace { padding: 1rem; gap: 1rem; flex-direction: column; }
   .workspace nav { flex-direction: row; justify-content: space-evenly; gap: .25rem; }
   .workspace nav button { font-size: 13px; }
@@ -145,8 +168,8 @@ body:has(.desktop[open]) .hint { visibility: hidden; }
   .menu-bar button { padding-inline: 4px; }
   .machine { height: 116vw; grid-template-columns: minmax(0, 1fr); }
   .machine .scene { scale: .56; top: 2vw; }
-  .hint { top: 1%; font-size: 6vw; }
-  .hint svg { width: 16vw; height: 11vw; }
+  .hint { top: 1%; right: 2%; font-size: clamp(15px, 4.5vw, 18px); }
+  .hint-arrow { width: 3.4em; }
   .workspace nav button { font-size: 3.2vw; }
   .workspace nav span { padding-inline: 3px; }
   .reader-page { padding: 18px 12px; }
