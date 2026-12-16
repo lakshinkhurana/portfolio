@@ -5,3 +5,4 @@ dist/
 exports/
 .vercel
 /SEO-PLAN.md
+*.pdf
